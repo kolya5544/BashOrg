@@ -1,0 +1,52 @@
+@model BashOrg.Web.Services.QuoteListing
+@{
+    var start = Math.Max(1, Model.Page - 2);
+    var end = Math.Min(Model.TotalPages, start + 5);
+    start = Math.Max(1, end - 5);
+}
+
+<center>
+    <table cellpadding="0" cellspacing="0" width="80%">
+        <tr><td>
+            <font class="qt">
+                <center>
+                    @for (var pageNumber = start; pageNumber <= end; pageNumber++)
+                    {
+                        if (pageNumber > start)
+                        {
+                            @:-
+                        }
+                        if (pageNumber == Model.Page)
+                        {
+                            <font class="qa">@pageNumber.ToString("00")</font>
+                        }
+                        else
+                        {
+                            <a href="./?browse&amp;p=@pageNumber.ToString("00")" class="qa">@pageNumber.ToString("00")</a>
+                        }
+                    }
+                    @if (Model.Page < Model.TotalPages)
+                    {
+                        <text> <a href="./?browse&amp;p=@(Model.Page + 1)" class="qa">&gt;</a></text>
+                    }
+                    @if (Model.Page + 10 <= Model.TotalPages)
+                    {
+                        <text> <a href="./?browse&amp;p=@(Model.Page + 10)" class="qa">+10</a></text>
+                    }
+                    <text> <a href="./?browse&amp;p=@Model.TotalPages" class="qa">End</a> </text>
+                    <br>
+                    <form action="./" name="sel">
+                        <font class="seltext">Page: &nbsp;
+                            <select class="seltext" name="browse" onchange="javascript: document.sel.submit()">
+                                @for (var pageNumber = 1; pageNumber <= Model.TotalPages; pageNumber++)
+                                {
+                                    <option value="@pageNumber" selected="@(pageNumber == Model.Page)">@pageNumber</option>
+                                }
+                            </select>
+                        </font>
+                    </form>
+                </center>
+            </font>
+        </td></tr>
+    </table>
+</center>

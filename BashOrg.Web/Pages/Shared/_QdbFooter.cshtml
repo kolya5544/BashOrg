@@ -1,0 +1,22 @@
+@model BashOrg.Web.Services.QuoteListing
+
+<center>
+    <table border="0" cellpadding="2" cellspacing="0" width="80%" bgcolor="#c08000">
+        <tr>
+            <td bgcolor="#f0f0f0" class="toplinks" colspan="2">
+                <a href="./">Home</a> / <a href="./?latest">Latest</a> / <a href="./?browse">Browse</a> /
+                <a href="./?random">Random</a> <a href="./?random1">&gt;0</a> / <a href="./?top">Top 100</a><a href="./?top2">-200</a> /
+                <a href="./?add"><b>Add Quote</b></a> / <a href="./?search">Search</a> / <a href="./?admin">ModApp</a>
+            </td>
+        </tr>
+        <tr>
+            <td class="footertext" align="left">0.0000</td>
+            <td class="footertext" align="right"> @Model.ApprovedCount quotes approved; @Model.PendingCount quotes pending</td>
+        </tr>
+    </table>
+    <font size="-1">
+        <a href="http://www.idologic.com/">Hosted by Idologic: high quality reseller and dedicated hosting.</a>
+        <br>
+        &copy; QDB 1999-2022, All Rights Reserved.
+    </font>
+</center>

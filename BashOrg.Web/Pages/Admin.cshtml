@@ -1,0 +1,132 @@
+@page
+@model AdminModel
+@{
+    ViewData["Title"] = "QDB: Admin";
+}
+
+<center>
+    <table cellpadding="2" cellspacing="0" width="80%" border="0">
+        <tr>
+            <td bgcolor="#c08000" align="left"><font size="+1"><b><i>QDB</i></b></font></td>
+            <td bgcolor="#c08000" align="right"><font face="arial" size="+1"><b>Admin</b></font><br></td>
+        </tr>
+    </table>
+    <table cellpadding="2" cellspacing="0" width="80%" border="0">
+        <tr>
+            <td align="right" bgcolor="#f0f0f0" class="toplinks" colspan="2">
+                <a href="./">Home</a> / <a href="./?latest">Latest</a> / <a href="./?browse">Browse</a> /
+                <a href="./?random">Random</a> / <a href="./?top">Top 100</a> / <a href="./?add"><b>Add Quote</b></a> /
+                <a href="./?search">Search</a>
+            </td>
+        </tr>
+    </table>
+</center>
+<p>
+
+<center>
+<table cellpadding="2" cellspacing="0" width="80%">
+<tr><td class="adminbox">
+@if (Model.Message is not null)
+{
+    <p><b>@Model.Message</b></p>
+}
+
+@if (!Model.IsAdmin)
+{
+    <form method="post" asp-page-handler="Login">
+        <table cellpadding="2" cellspacing="0">
+            <tr><td>Password:</td><td><input type="password" name="password" class="text"></td></tr>
+            <tr><td></td><td><input type="submit" value="Login" class="button"></td></tr>
+        </table>
+    </form>
+}
+else
+{
+    <form method="post" asp-page-handler="Logout"><input type="submit" value="Logout" class="button"></form>
+    <hr>
+    <b>News</b>
+    <form method="post" asp-page-handler="SaveNews">
+        <table cellpadding="2" cellspacing="0" width="100%">
+            <tr>
+                <td>Date</td><td><input type="text" name="publishedOn" value="@DateOnly.FromDateTime(DateTime.UtcNow).ToString("yyyy-MM-dd")" class="text"></td>
+                <td>Sort</td><td><input type="text" name="sortOrder" value="0" size="3" class="text"></td>
+                <td><input type="checkbox" name="isPublished" checked> Published</td>
+            </tr>
+            <tr><td colspan="5"><textarea name="body" rows="5" cols="100%" class="text"></textarea></td></tr>
+            <tr><td colspan="5"><input type="submit" value="Add News" class="button"></td></tr>
+        </table>
+    </form>
+
+    @foreach (var news in Model.News)
+    {
+        <form method="post" asp-page-handler="SaveNews">
+            <input type="hidden" name="id" value="@news.Id">
+            <table cellpadding="2" cellspacing="0" width="100%">
+                <tr>
+                    <td><input type="text" name="publishedOn" value="@news.PublishedOn.ToString("yyyy-MM-dd")" class="text"></td>
+                    <td><input type="text" name="sortOrder" value="@news.SortOrder" size="3" class="text"></td>
+                    <td><input type="checkbox" name="isPublished" checked="@news.IsPublished"> Published</td>
+                    <td><input type="submit" value="Save" class="button"></td>
+                </tr>
+                <tr><td colspan="4"><textarea name="body" rows="4" cols="100%" class="text">@news.Body</textarea></td></tr>
+            </table>
+        </form>
+        <form method="post" asp-page-handler="DeleteNews">
+            <input type="hidden" name="id" value="@news.Id">
+            <input type="submit" value="Delete News" class="button" onclick="return confirm('Delete news item?');">
+        </form>
+        <br>
+    }
+
+    <hr>
+    <b>Pending Quotes</b>
+    @foreach (var quote in Model.PendingQuotes)
+    {
+        <p class="quote"><b>#@quote.Number</b> score @quote.Score flags @quote.FlagCount</p>
+        <p class="qt">@Html.Raw(Model.QuoteHtml(quote.Body))</p>
+        <form method="post" asp-page-handler="ApproveQuote">
+            <input type="hidden" name="id" value="@quote.Id">
+            <input type="submit" value="Approve" class="button">
+        </form>
+        <form method="post" asp-page-handler="RemoveQuote">
+            <input type="hidden" name="id" value="@quote.Id">
+            <input type="submit" value="Remove" class="button">
+        </form>
+        <br>
+    }
+
+    <hr>
+    <b>Flagged Quotes</b>
+    @foreach (var quote in Model.FlaggedQuotes)
+    {
+        <p class="quote"><b>#@quote.Number</b> score @quote.Score flags @quote.FlagCount</p>
+        <p class="qt">@Html.Raw(Model.QuoteHtml(quote.Body))</p>
+        <form method="post" asp-page-handler="ApproveQuote">
+            <input type="hidden" name="id" value="@quote.Id">
+            <input type="submit" value="Clear Flags" class="button">
+        </form>
+        <form method="post" asp-page-handler="RemoveQuote">
+            <input type="hidden" name="id" value="@quote.Id">
+            <input type="submit" value="Remove" class="button">
+        </form>
+        <br>
+    }
+
+    <hr>
+    <b>Removed Quotes</b>
+    @foreach (var quote in Model.RemovedQuotes)
+    {
+        <p class="quote"><b>#@quote.Number</b> score @quote.Score flags @quote.FlagCount</p>
+        <p class="qt">@Html.Raw(Model.QuoteHtml(quote.Body))</p>
+        <form method="post" asp-page-handler="RestoreQuote">
+            <input type="hidden" name="id" value="@quote.Id">
+            <input type="submit" value="Restore to Pending" class="button">
+        </form>
+        <br>
+    }
+}
+</td></tr>
+</table>
+</center>
+
+<partial name="_QdbFooter" model="Model.Counts" />

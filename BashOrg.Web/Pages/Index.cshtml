@@ -1,0 +1,186 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "QDB: " + Model.Listing.Title;
+    var title = Model.Listing.Title;
+}
+
+@if (Model.VoteMessage is not null)
+{
+    <center>
+        <table cellpadding="2" cellspacing="0" width="80%" border="0">
+            <tr>
+                <td bgcolor="#c08000" align="left"><font size="+1"><b><i>QDB</i></b></font></td>
+                <td bgcolor="#c08000" align="right"><font face="arial" size="+1"><b>@title</b></font><br></td>
+            </tr>
+        </table>
+        <p class="bodytext">@Model.VoteMessage</p>
+        <p class="bodytext"><a href="#" onclick="window.close(); return false;">Close Window</a></p>
+        <partial name="_QdbFooter" model="Model.Listing" />
+    </center>
+    return;
+}
+
+<form action="./" name="tsearch">
+<center>
+    <table cellpadding="2" cellspacing="0" width="80%" border="0">
+        <tr>
+            <td bgcolor="#c08000" align="left">
+                <font size="+1"><b><i>QDB</i></b></font>
+                <a href="./?admin"><font size="-1" color="#c08000">Admin</font></a>
+            </td>
+            <td bgcolor="#c08000" align="right"><font face="arial" size="+1"><b>@title</b></font><br></td>
+        </tr>
+    </table>
+    <table cellpadding="2" cellspacing="0" width="80%" border="0">
+        <tr>
+            <td class="footertext" align="left" bgcolor="#f0f0f0"><a href="https://www.paypal.com/xclick/business=donate@bash.org&amp;item_name=Bash.org+Donation">Paypal Donate</a></td>
+            <td align="right" bgcolor="#f0f0f0" class="toplinks" colspan="2">
+                <a href="./">Home</a> / <a href="./?latest">Latest</a> / <a href="./?browse">Browse</a>
+                / <a href="./?random">Random</a> <a href="./?random1">&gt;0</a>
+                / <a href="./?top">Top 100</a><a href="./?top2">-200</a> / <a href="./?add"><b>Add Quote</b></a>
+                / <a href="./?admin">ModApp</a> / <a href="./?search">Search</a> / <font class="topnum">#</font>
+                <input type="text" name="quote" class="smalltext" size="4">
+            </td>
+        </tr>
+    </table>
+</center>
+</form>
+<p>
+
+@if (Model.IsHome)
+{
+    <center>
+        <table cellpadding="0" cellspacing="3" width="80%">
+            <tr>
+                <td class="bodytext" width="50%" valign="top">
+                    <b>Welcome!</b> Browse away to your amusement, and feel free to add some quotes yourself.
+                    <p>
+                        If you like or dislike a quote, vote with the + and - links. If you
+                        feel that the quote doesn't deserve to be in the database at all, click
+                        its [X] link next to it; while the quote will not be removed from the
+                        database immediately, it will be resubmitted for review, and it is
+                        possible that it will be removed.
+                    </p>
+                    <p><b>Questions? Comments?</b> <a href="mailto:qdb@bash.org">qdb@bash.org</a><br><br></p>
+                    <hr>
+                    <ul>
+                        <li>Quake I Server (<i>offline</i>)</li>
+                        <li>Streaming Audio project (<i>offline</i>)</li>
+                        <li>Reader-submitted banner / Button Logo<br></li>
+                        <li>Messy Desk Contest (<i>offline</i>)</li>
+                        <li>Moderator Application (<i>offline</i>)</li>
+                    </ul>
+                </td>
+                <td width="1" bgcolor="#c08000"><font size="1" color="#c08000">|</font></td>
+                <td class="bodytext" width="50%" valign="top">
+                    @foreach (var news in Model.News)
+                    {
+                        <p><b>@news.PublishedOn.ToString("yyyy-MM-dd")</b><br>@Html.Raw(news.Body)<br><br></p>
+                    }
+                </td>
+            </tr>
+        </table>
+        <br>
+    </center>
+}
+else if (Model.ShowAddForm)
+{
+    <center>
+        @if (Model.AddMessage is not null)
+        {
+            <p class="bodytext"><b>@Model.AddMessage</b></p>
+        }
+        @if (Model.PreviewQuote is not null)
+        {
+            <table cellpadding="2" cellspacing="0" width="60%"><tr><td>
+                <p class="quote"><b>Preview</b></p>
+                <p class="qt">@Html.Raw(Model.QuoteHtml(Model.PreviewQuote))</p>
+            </td></tr></table>
+        }
+        <form action="./?add" name="add" method="POST">
+            @Html.AntiForgeryToken()
+            <table cellpadding="2" cellspacing="0" width="60%">
+                <tr><td><textarea cols="100%" rows="10" name="newquote" class="text">@Model.NewQuote</textarea></td></tr>
+                <tr><td><input type="checkbox" name="strip" checked>Automatically attempt to fix timestamps and common mistakes.</td></tr>
+                <tr><td>
+                    <input type="submit" value="Preview Quote" class="button" name="submit2">
+                    <input type="submit" value="Submit Quote" class="button" name="submit1">
+                    &nbsp; &nbsp;<input type="reset" value="Reset" class="button">
+                </td></tr>
+                <tr><td><br><br>
+                    You may submit quotes from any chat medium, so long as they have reasonable
+                    formatting (IRC, AIM, ICQ, Yahoo, NOT MSN or MS Chat).<br><br>
+                    Tips for approval: no timestamps, keep it short (trim useless parts), remove trailing laughs, and avoid inside jokes.
+                </td></tr>
+                <tr><td class="bodytext"><br><font size="-1"><b>Privacy Note:</b> Your IP address is never displayed publicly.</font></td></tr>
+            </table>
+        </form>
+    </center>
+}
+else
+{
+    @if (Model.IsSearch)
+    {
+        <center>
+            <form action="./" name="srch">
+                <table cellpadding="2" cellspacing="0">
+                    <tr>
+                        <td><input type="text" name="search" size="30" class="text" value="@Model.Listing.SearchTerm"></td>
+                        <td><input type="submit" value="Search" class="button"></td>
+                    </tr>
+                    <tr>
+                        <td class="bodytext">Type in the search word,<br>apply pressure to button,<br>then read the results.</td>
+                        <td class="bodytext">Sort by:<br>
+                            <select name="sort" class="select">
+                                <option value="0" selected="@(Model.Listing.SearchSort == 0)">Score</option>
+                                <option value="1" selected="@(Model.Listing.SearchSort == 1)">Number</option>
+                            </select>
+                        </td>
+                        <td class="bodytext">Show:<br>
+                            <select name="show">
+                                @foreach (var show in new[] { 10, 25, 50, 75, 100 })
+                                {
+                                    <option value="@show" selected="@(Model.Listing.SearchShow == show)">@show</option>
+                                }
+                            </select>
+                        </td>
+                    </tr>
+                </table>
+            </form>
+        </center>
+    }
+
+    @if (Model.IsBrowse)
+    {
+        <partial name="_QdbPager" model="Model.Listing" />
+    }
+
+    <center>
+        <table cellpadding="2" cellspacing="0" width="80%">
+            <tr><td valign="top">
+                @if (Model.Listing.Quotes.Count == 0 && !Model.IsSearch)
+                {
+                    <p class="bodytext">No quotes found.</p>
+                }
+                @foreach (var quote in Model.Listing.Quotes)
+                {
+                    <p class="quote">
+                        <a href="./?@quote.Number" title="Permanent link to this quote."><b>#@quote.Number</b></a>
+                        <a href="./?rox=@quote.Number" onclick="MyWindow=window.open('./?rox=@quote.Number','MyWindow','width=500,height=300'); return false;" class="qa">+</a>(<font color="@Model.ScoreColor(quote.Score)">@quote.Score</font>)<a href="./?sox=@quote.Number" onclick="MyWindow2=window.open('./?sox=@quote.Number','MyWindow2','width=500,height=300'); return false;" class="qa">-</a>
+                        <a href="./?sux=@quote.Number" onclick="return confirm('Flag quote for review?');" class="qa">[X]</a>
+                    </p>
+                    <p class="qt">@Html.Raw(Model.QuoteHtml(quote.Body))</p>
+                }
+            </td><td valign="top"></td></tr>
+        </table>
+    </center>
+
+    @if (Model.IsBrowse)
+    {
+        <br>
+        <partial name="_QdbPager" model="Model.Listing" />
+    }
+}
+
+<partial name="_QdbFooter" model="Model.Listing" />

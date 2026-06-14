@@ -1,0 +1,629 @@
+{
+  "version": 1,
+  "sourceFile": "original-bashorg-dump",
+  "sourceSha256": "df42acca4bb3b0747c0efeeb945af4916db2ea73932fa379a7b2da7bff43d479",
+  "generatedAtUtc": "2026-06-14T21:11:23.314492Z",
+  "count": 21094,
+  "minId": 8,
+  "maxId": 966506,
+  "chunkSize": 10000,
+  "chunks": [
+    {
+      "file": "quotes/000000-009999.jsonl",
+      "minId": 8,
+      "maxId": 9989,
+      "count": 4332
+    },
+    {
+      "file": "quotes/010000-019999.jsonl",
+      "minId": 10000,
+      "maxId": 19977,
+      "count": 1851
+    },
+    {
+      "file": "quotes/020000-029999.jsonl",
+      "minId": 20007,
+      "maxId": 29980,
+      "count": 971
+    },
+    {
+      "file": "quotes/030000-039999.jsonl",
+      "minId": 30019,
+      "maxId": 39999,
+      "count": 1568
+    },
+    {
+      "file": "quotes/040000-049999.jsonl",
+      "minId": 40000,
+      "maxId": 49992,
+      "count": 1604
+    },
+    {
+      "file": "quotes/050000-059999.jsonl",
+      "minId": 50000,
+      "maxId": 59995,
+      "count": 1093
+    },
+    {
+      "file": "quotes/060000-069999.jsonl",
+      "minId": 60012,
+      "maxId": 69965,
+      "count": 397
+    },
+    {
+      "file": "quotes/070000-079999.jsonl",
+      "minId": 70014,
+      "maxId": 79963,
+      "count": 738
+    },
+    {
+      "file": "quotes/080000-089999.jsonl",
+      "minId": 80004,
+      "maxId": 89997,
+      "count": 780
+    },
+    {
+      "file": "quotes/090000-099999.jsonl",
+      "minId": 90010,
+      "maxId": 99967,
+      "count": 257
+    },
+    {
+      "file": "quotes/100000-109999.jsonl",
+      "minId": 100017,
+      "maxId": 109855,
+      "count": 639
+    },
+    {
+      "file": "quotes/110000-119999.jsonl",
+      "minId": 110000,
+      "maxId": 119969,
+      "count": 223
+    },
+    {
+      "file": "quotes/120000-129999.jsonl",
+      "minId": 120095,
+      "maxId": 129539,
+      "count": 192
+    },
+    {
+      "file": "quotes/130000-139999.jsonl",
+      "minId": 130442,
+      "maxId": 139697,
+      "count": 235
+    },
+    {
+      "file": "quotes/140000-149999.jsonl",
+      "minId": 140338,
+      "maxId": 149962,
+      "count": 154
+    },
+    {
+      "file": "quotes/150000-159999.jsonl",
+      "minId": 150012,
+      "maxId": 159925,
+      "count": 99
+    },
+    {
+      "file": "quotes/160000-169999.jsonl",
+      "minId": 160111,
+      "maxId": 169962,
+      "count": 169
+    },
+    {
+      "file": "quotes/170000-179999.jsonl",
+      "minId": 170136,
+      "maxId": 179966,
+      "count": 105
+    },
+    {
+      "file": "quotes/180000-189999.jsonl",
+      "minId": 180081,
+      "maxId": 189997,
+      "count": 126
+    },
+    {
+      "file": "quotes/190000-199999.jsonl",
+      "minId": 190051,
+      "maxId": 199850,
+      "count": 125
+    },
+    {
+      "file": "quotes/200000-209999.jsonl",
+      "minId": 200255,
+      "maxId": 209867,
+      "count": 110
+    },
+    {
+      "file": "quotes/210000-219999.jsonl",
+      "minId": 210645,
+      "maxId": 219761,
+      "count": 155
+    },
+    {
+      "file": "quotes/220000-229999.jsonl",
+      "minId": 220697,
+      "maxId": 229921,
+      "count": 92
+    },
+    {
+      "file": "quotes/230000-239999.jsonl",
+      "minId": 230283,
+      "maxId": 239995,
+      "count": 153
+    },
+    {
+      "file": "quotes/240000-249999.jsonl",
+      "minId": 240013,
+      "maxId": 249231,
+      "count": 141
+    },
+    {
+      "file": "quotes/250000-259999.jsonl",
+      "minId": 250375,
+      "maxId": 259938,
+      "count": 95
+    },
+    {
+      "file": "quotes/260000-269999.jsonl",
+      "minId": 260037,
+      "maxId": 269849,
+      "count": 72
+    },
+    {
+      "file": "quotes/270000-279999.jsonl",
+      "minId": 270224,
+      "maxId": 279357,
+      "count": 49
+    },
+    {
+      "file": "quotes/280000-289999.jsonl",
+      "minId": 280066,
+      "maxId": 289910,
+      "count": 62
+    },
+    {
+      "file": "quotes/290000-299999.jsonl",
+      "minId": 290466,
+      "maxId": 299857,
+      "count": 43
+    },
+    {
+      "file": "quotes/300000-309999.jsonl",
+      "minId": 300014,
+      "maxId": 309732,
+      "count": 77
+    },
+    {
+      "file": "quotes/310000-319999.jsonl",
+      "minId": 310023,
+      "maxId": 319249,
+      "count": 21
+    },
+    {
+      "file": "quotes/320000-329999.jsonl",
+      "minId": 324098,
+      "maxId": 329959,
+      "count": 24
+    },
+    {
+      "file": "quotes/330000-339999.jsonl",
+      "minId": 330072,
+      "maxId": 339458,
+      "count": 49
+    },
+    {
+      "file": "quotes/340000-349999.jsonl",
+      "minId": 340338,
+      "maxId": 349856,
+      "count": 59
+    },
+    {
+      "file": "quotes/350000-359999.jsonl",
+      "minId": 350385,
+      "maxId": 358697,
+      "count": 70
+    },
+    {
+      "file": "quotes/360000-369999.jsonl",
+      "minId": 360206,
+      "maxId": 368878,
+      "count": 45
+    },
+    {
+      "file": "quotes/370000-379999.jsonl",
+      "minId": 370001,
+      "maxId": 379015,
+      "count": 119
+    },
+    {
+      "file": "quotes/380000-389999.jsonl",
+      "minId": 381649,
+      "maxId": 389811,
+      "count": 43
+    },
+    {
+      "file": "quotes/390000-399999.jsonl",
+      "minId": 390150,
+      "maxId": 399838,
+      "count": 133
+    },
+    {
+      "file": "quotes/400000-409999.jsonl",
+      "minId": 400008,
+      "maxId": 409549,
+      "count": 64
+    },
+    {
+      "file": "quotes/410000-419999.jsonl",
+      "minId": 410657,
+      "maxId": 419930,
+      "count": 88
+    },
+    {
+      "file": "quotes/420000-429999.jsonl",
+      "minId": 420169,
+      "maxId": 429582,
+      "count": 78
+    },
+    {
+      "file": "quotes/430000-439999.jsonl",
+      "minId": 430325,
+      "maxId": 439958,
+      "count": 49
+    },
+    {
+      "file": "quotes/440000-449999.jsonl",
+      "minId": 440161,
+      "maxId": 449913,
+      "count": 143
+    },
+    {
+      "file": "quotes/450000-459999.jsonl",
+      "minId": 450231,
+      "maxId": 459877,
+      "count": 82
+    },
+    {
+      "file": "quotes/460000-469999.jsonl",
+      "minId": 460330,
+      "maxId": 469974,
+      "count": 47
+    },
+    {
+      "file": "quotes/470000-479999.jsonl",
+      "minId": 470021,
+      "maxId": 479075,
+      "count": 38
+    },
+    {
+      "file": "quotes/480000-489999.jsonl",
+      "minId": 480261,
+      "maxId": 489851,
+      "count": 68
+    },
+    {
+      "file": "quotes/490000-499999.jsonl",
+      "minId": 490619,
+      "maxId": 499764,
+      "count": 34
+    },
+    {
+      "file": "quotes/500000-509999.jsonl",
+      "minId": 500125,
+      "maxId": 509956,
+      "count": 43
+    },
+    {
+      "file": "quotes/510000-519999.jsonl",
+      "minId": 510700,
+      "maxId": 519771,
+      "count": 41
+    },
+    {
+      "file": "quotes/520000-529999.jsonl",
+      "minId": 520042,
+      "maxId": 529651,
+      "count": 58
+    },
+    {
+      "file": "quotes/530000-539999.jsonl",
+      "minId": 532384,
+      "maxId": 539936,
+      "count": 31
+    },
+    {
+      "file": "quotes/540000-549999.jsonl",
+      "minId": 540021,
+      "maxId": 549651,
+      "count": 43
+    },
+    {
+      "file": "quotes/550000-559999.jsonl",
+      "minId": 551813,
+      "maxId": 559155,
+      "count": 19
+    },
+    {
+      "file": "quotes/560000-569999.jsonl",
+      "minId": 560292,
+      "maxId": 569645,
+      "count": 52
+    },
+    {
+      "file": "quotes/570000-579999.jsonl",
+      "minId": 571740,
+      "maxId": 579865,
+      "count": 88
+    },
+    {
+      "file": "quotes/580000-589999.jsonl",
+      "minId": 580162,
+      "maxId": 589901,
+      "count": 37
+    },
+    {
+      "file": "quotes/590000-599999.jsonl",
+      "minId": 590016,
+      "maxId": 599639,
+      "count": 62
+    },
+    {
+      "file": "quotes/600000-609999.jsonl",
+      "minId": 600242,
+      "maxId": 609999,
+      "count": 79
+    },
+    {
+      "file": "quotes/610000-619999.jsonl",
+      "minId": 610086,
+      "maxId": 619762,
+      "count": 64
+    },
+    {
+      "file": "quotes/620000-629999.jsonl",
+      "minId": 620218,
+      "maxId": 629927,
+      "count": 104
+    },
+    {
+      "file": "quotes/630000-639999.jsonl",
+      "minId": 630041,
+      "maxId": 639921,
+      "count": 130
+    },
+    {
+      "file": "quotes/640000-649999.jsonl",
+      "minId": 640040,
+      "maxId": 649908,
+      "count": 100
+    },
+    {
+      "file": "quotes/650000-659999.jsonl",
+      "minId": 650161,
+      "maxId": 659874,
+      "count": 111
+    },
+    {
+      "file": "quotes/660000-669999.jsonl",
+      "minId": 660109,
+      "maxId": 669982,
+      "count": 118
+    },
+    {
+      "file": "quotes/670000-679999.jsonl",
+      "minId": 670048,
+      "maxId": 679854,
+      "count": 113
+    },
+    {
+      "file": "quotes/680000-689999.jsonl",
+      "minId": 680262,
+      "maxId": 689789,
+      "count": 59
+    },
+    {
+      "file": "quotes/690000-699999.jsonl",
+      "minId": 690820,
+      "maxId": 699957,
+      "count": 102
+    },
+    {
+      "file": "quotes/700000-709999.jsonl",
+      "minId": 700007,
+      "maxId": 709974,
+      "count": 98
+    },
+    {
+      "file": "quotes/710000-719999.jsonl",
+      "minId": 710161,
+      "maxId": 719909,
+      "count": 106
+    },
+    {
+      "file": "quotes/720000-729999.jsonl",
+      "minId": 720098,
+      "maxId": 729963,
+      "count": 44
+    },
+    {
+      "file": "quotes/730000-739999.jsonl",
+      "minId": 730297,
+      "maxId": 739936,
+      "count": 109
+    },
+    {
+      "file": "quotes/740000-749999.jsonl",
+      "minId": 740127,
+      "maxId": 749986,
+      "count": 95
+    },
+    {
+      "file": "quotes/750000-759999.jsonl",
+      "minId": 750058,
+      "maxId": 759974,
+      "count": 82
+    },
+    {
+      "file": "quotes/760000-769999.jsonl",
+      "minId": 760002,
+      "maxId": 769818,
+      "count": 111
+    },
+    {
+      "file": "quotes/770000-779999.jsonl",
+      "minId": 770001,
+      "maxId": 779709,
+      "count": 113
+    },
+    {
+      "file": "quotes/780000-789999.jsonl",
+      "minId": 780063,
+      "maxId": 789761,
+      "count": 41
+    },
+    {
+      "file": "quotes/790000-799999.jsonl",
+      "minId": 790133,
+      "maxId": 799628,
+      "count": 30
+    },
+    {
+      "file": "quotes/800000-809999.jsonl",
+      "minId": 800336,
+      "maxId": 809452,
+      "count": 66
+    },
+    {
+      "file": "quotes/810000-819999.jsonl",
+      "minId": 810048,
+      "maxId": 819217,
+      "count": 44
+    },
+    {
+      "file": "quotes/820000-829999.jsonl",
+      "minId": 820128,
+      "maxId": 829456,
+      "count": 31
+    },
+    {
+      "file": "quotes/830000-839999.jsonl",
+      "minId": 830555,
+      "maxId": 839758,
+      "count": 55
+    },
+    {
+      "file": "quotes/840000-849999.jsonl",
+      "minId": 840008,
+      "maxId": 849884,
+      "count": 38
+    },
+    {
+      "file": "quotes/850000-859999.jsonl",
+      "minId": 850065,
+      "maxId": 859848,
+      "count": 17
+    },
+    {
+      "file": "quotes/860000-869999.jsonl",
+      "minId": 860040,
+      "maxId": 869602,
+      "count": 28
+    },
+    {
+      "file": "quotes/870000-879999.jsonl",
+      "minId": 870063,
+      "maxId": 879746,
+      "count": 50
+    },
+    {
+      "file": "quotes/880000-889999.jsonl",
+      "minId": 880081,
+      "maxId": 889637,
+      "count": 42
+    },
+    {
+      "file": "quotes/890000-899999.jsonl",
+      "minId": 890929,
+      "maxId": 899957,
+      "count": 40
+    },
+    {
+      "file": "quotes/900000-909999.jsonl",
+      "minId": 900016,
+      "maxId": 909853,
+      "count": 40
+    },
+    {
+      "file": "quotes/910000-919999.jsonl",
+      "minId": 910034,
+      "maxId": 919845,
+      "count": 48
+    },
+    {
+      "file": "quotes/920000-929999.jsonl",
+      "minId": 920036,
+      "maxId": 929905,
+      "count": 61
+    },
+    {
+      "file": "quotes/930000-939999.jsonl",
+      "minId": 930436,
+      "maxId": 939691,
+      "count": 22
+    },
+    {
+      "file": "quotes/940000-949999.jsonl",
+      "minId": 940278,
+      "maxId": 949959,
+      "count": 93
+    },
+    {
+      "file": "quotes/950000-959999.jsonl",
+      "minId": 950581,
+      "maxId": 954957,
+      "count": 74
+    },
+    {
+      "file": "quotes/960000-969999.jsonl",
+      "minId": 961099,
+      "maxId": 966506,
+      "count": 101
+    }
+  ],
+  "broken": [
+    {
+      "id": 17,
+      "code": "unresolved-truncated",
+      "detail": "Only a prefix survived in the local dump; the paywall marker was removed and no intact archived copy was found during seed preparation."
+    },
+    {
+      "id": 966452,
+      "code": "archive-recovered",
+      "detail": "Quote recovered from webarchive:20220224091245."
+    },
+    {
+      "id": 966453,
+      "code": "archive-recovered",
+      "detail": "Quote recovered from webarchive:20220224091245."
+    },
+    {
+      "id": 966459,
+      "code": "archive-recovered",
+      "detail": "Quote recovered from webarchive:20220224091245."
+    },
+    {
+      "id": 966506,
+      "code": "archive-recovered",
+      "detail": "Quote recovered from webarchive:20220224091245."
+    }
+  ],
+  "completeness": {
+    "idGapPolicy": "Sparse ids are expected; numeric gaps are not treated as missing quotes.",
+    "archived2022ApprovedCount": 21096,
+    "localApprovedCountDelta": 2,
+    "maxKnownArchivedId": 966506,
+    "knownPostSnapshotIdsMissingLocally": [],
+    "recoveryPolicy": "Targeted WebArchive recovery attempted once during seed preparation; runtime does not crawl."
+  }
+}
