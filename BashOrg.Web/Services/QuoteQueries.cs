@@ -36,6 +36,16 @@ public static class QuoteQueries
             .Take(100);
     }
 
+    public static IQueryable<Quote> PositiveRandomCandidates(this IQueryable<Quote> quotes)
+    {
+        return quotes.Approved().Where(quote => quote.Score > 0);
+    }
+
+    public static IQueryable<Quote> RandomCandidates(this IQueryable<Quote> quotes)
+    {
+        return quotes.Approved();
+    }
+
     public static IQueryable<Quote> Search(this IQueryable<Quote> quotes, string term, int sort, int show)
     {
         var normalizedShow = Math.Clamp(show, 10, 100);

@@ -57,7 +57,8 @@ public sealed class SeedFilesTests
         var html = QuoteTextFormatter.ToHtml(text);
 
         Assert.Contains("\n\n<Voct> and then the video got taken down", text, StringComparison.Ordinal);
-        Assert.Contains("\n\n&lt;Voct&gt; and then the video got taken down", html, StringComparison.Ordinal);
+        Assert.Contains("\n&lt;Voct&gt; and then the video got taken down", html, StringComparison.Ordinal);
+        Assert.DoesNotContain("\n\n&lt;Voct&gt;", html, StringComparison.Ordinal);
         Assert.DoesNotContain("<br>", html, StringComparison.OrdinalIgnoreCase);
     }
 

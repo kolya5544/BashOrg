@@ -30,6 +30,22 @@ public sealed class QuoteQueriesTests
     }
 
     [Fact]
+    public void PositiveRandomCandidates_Returns_Only_Approved_Positive_Score_Quotes()
+    {
+        var quotes = Seed().AsQueryable().PositiveRandomCandidates().ToList();
+
+        Assert.Equal([1, 4], quotes.Select(quote => quote.Number));
+    }
+
+    [Fact]
+    public void RandomCandidates_Returns_All_Approved_Quotes()
+    {
+        var quotes = Seed().AsQueryable().RandomCandidates().ToList();
+
+        Assert.Equal([1, 2, 4], quotes.Select(quote => quote.Number));
+    }
+
+    [Fact]
     public void Search_Filters_Approved_Quotes_And_Sorts_By_Number()
     {
         var quotes = Seed().AsQueryable().Search("linux", sort: 1, show: 25).ToList();

@@ -48,14 +48,14 @@ public sealed class QuoteService(BashOrgDbContext db)
 
         if (query.ContainsKey("random1"))
         {
-            var quotes = await db.Quotes.Approved().Where(quote => quote.Score > 0).ToListAsync();
-            return new QuoteListing("Random Quote", PickRandom(quotes), approvedCount, pendingCount);
+            var quotes = await db.Quotes.PositiveRandomCandidates().ToListAsync();
+            return new QuoteListing("Random Quotes", PickRandom(quotes, 50), approvedCount, pendingCount);
         }
 
         if (query.ContainsKey("random"))
         {
-            var quotes = await db.Quotes.Approved().ToListAsync();
-            return new QuoteListing("Random Quote", PickRandom(quotes), approvedCount, pendingCount);
+            var quotes = await db.Quotes.RandomCandidates().ToListAsync();
+            return new QuoteListing("Random Quotes", PickRandom(quotes, 50), approvedCount, pendingCount);
         }
 
         if (query.ContainsKey("search"))
@@ -169,13 +169,16 @@ public sealed class QuoteService(BashOrgDbContext db)
         return int.TryParse(query[key], out var value) ? value : fallback;
     }
 
-    private static IReadOnlyList<Quote> PickRandom(IReadOnlyList<Quote> quotes)
+    private static IReadOnlyList<Quote> PickRandom(IReadOnlyList<Quote> quotes, int count)
     {
         if (quotes.Count == 0)
         {
             return [];
         }
 
-        return [quotes[Random.Shared.Next(quotes.Count)]];
+        return quotes
+            .OrderBy(_ => Random.Shared.Next())
+            .Take(count)
+            .ToList();
     }
 }
